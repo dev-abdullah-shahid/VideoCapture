@@ -9,13 +9,12 @@ var easyrtc     = require("open-easyrtc");
 process.title = "node-easyrtc";
 
 // Port from Render environment variable, fallback to 8080 locally
-var PORT = process.env.PORT || 8080;
-
+var PORT = process.env.PORT || 8081;
 // Setup Express
 var app = express();
 
 // Serve videocall.html as the default page
-app.use(serveStatic('static', { 'index': ['videocall.html'] }));
+app.use(serveStatic('static', { 'index': ['videocapture.html'] }));
 
 // Serve easyrtc client JS — open-easyrtc serves /easyrtc/ and /socket.io/ automatically
 // but we also expose the api folder directly as a fallback
